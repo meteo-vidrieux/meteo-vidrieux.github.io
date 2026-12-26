@@ -21,6 +21,6 @@ self.addEventListener('fetch', e => {
   if (r.mode == 'navigate' && u.origin == location.origin) return e.respondWith(reseau(r.url, './', { cache: 'no-cache' }));
   if (u.origin == location.origin) return e.respondWith(reseau(r, u.pathname));
   // mesures et prévisions : même clé quel que soit le numéro anti-cache
-  if (u.host == 'raw.githubusercontent.com' || u.host == 'api.open-meteo.com') return e.respondWith(reseau(r, u.origin + u.pathname));
+  if (u.host == 'raw.githubusercontent.com' || /^(air-quality-)?api\.open-meteo\.com$/.test(u.host)) return e.respondWith(reseau(r, u.origin + u.pathname));
   if (/^fonts\.(googleapis|gstatic)\.com$/.test(u.host)) return e.respondWith(caches.open(C).then(async c => (await c.match(r)) || reseau(r, r)));
 });
