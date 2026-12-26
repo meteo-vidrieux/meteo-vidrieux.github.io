@@ -1,0 +1,25 @@
+# Une fois par semaine, l'historique de la branche des mesures est réduit à un seul commit,
+# pour que le dépôt ne grossisse pas (un envoi toutes les 15 minutes).
+name: Ménage des mesures
+on:
+  schedule:
+    - cron: "7 3 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  menage:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: donnees
+          fetch-depth: 1
+      - run: |
+          depart=$(git rev-parse HEAD)
+          git config user.name "Ménage"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan propre
+          git add -A
+          git commit -m "Mesures de la station"
+          git push --force-with-lease=donnees:$depart origin propre:donnees
