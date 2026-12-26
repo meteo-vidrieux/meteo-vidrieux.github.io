@@ -1,6 +1,6 @@
 # Météo Vidrieux
 
-Site de la station météo de Vidrieux, à Lézigneux (Loire), 486 m d'altitude : https://flost42600.github.io/meteo-vidrieux/
+Site de la station météo de Vidrieux, à Lézigneux (Loire), 486 m d'altitude : https://meteo-vidrieux.github.io/
 
 - `index.html` : le site complet, une seule page, sans dépendance.
 - Branche `donnees` : les mesures, envoyées par Home Assistant.

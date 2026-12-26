@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Météo Vidrieux</title>
 <meta name="description" content="La météo en direct de Vidrieux, à Lézigneux (Loire) : température, vent, pluie, pression, courbes, records, prévisions et conseils de la station.">
-<meta property="og:title" content="Météo Vidrieux"><meta property="og:description" content="La météo en direct de Vidrieux, à Lézigneux (Loire) : température, vent, pluie, pression, courbes, records, prévisions et conseils de la station."><meta property="og:type" content="website"><meta property="og:url" content="https://flost42600.github.io/meteo-vidrieux/"><meta property="og:image" content="https://flost42600.github.io/meteo-vidrieux/partage.png"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="icone.png"><link rel="apple-touch-icon" href="icone.png"><meta name="apple-mobile-web-app-title" content="Météo Vidrieux"><meta name="theme-color" content="#4f94ba">
+<meta property="og:title" content="Météo Vidrieux"><meta property="og:description" content="La météo en direct de Vidrieux, à Lézigneux (Loire) : température, vent, pluie, pression, courbes, records, prévisions et conseils de la station."><meta property="og:type" content="website"><meta property="og:url" content="https://meteo-vidrieux.github.io/"><meta property="og:image" content="https://meteo-vidrieux.github.io/partage.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://meteo-vidrieux.github.io/"><link rel="icon" href="icone.png"><link rel="apple-touch-icon" href="icone.png"><meta name="apple-mobile-web-app-title" content="Météo Vidrieux"><meta name="theme-color" content="#4f94ba">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600&family=Figtree:wght@400;500;600&display=swap">
 <style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <style>
@@ -172,7 +172,7 @@ const c1=mot[ciel(d.weather_code[1])],soir=new Date().getHours()>=15||nw>+dn,nl=
 T('lg1',`${nom} sur l’étang. `+(soir?`La nuit descend vers ${FR(d.temperature_2m_min[1],0)} °C, ${c1} demain.`:`Jusqu’à ${FR(d.temperature_2m_max[0],0)} °C aujourd’hui, ${c1} demain.`))};
 const secs=['haut','previsions','courbes','records','conseils'],io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)for(const a of $('dock').children)a.classList.toggle('on',a.hash=='#'+e.target.id)}),{rootMargin:'-45% 0px -50% 0px'});secs.forEach(i=>io.observe($(i)));
 // ---------- lecture des données publiées par la station
-const URL0='https://raw.githubusercontent.com/Flost42600/meteo-vidrieux/donnees/',lire=(f,p=5)=>fetch(`${URL0}${f}?m=${Math.floor(Date.now()/(p*6e4))}`,{cache:'no-cache'}).then(r=>{if(!r.ok)throw f;return r.json()});
+const URL0=`https://raw.githubusercontent.com/${location.hostname=='flost42600.github.io'?'Flost42600/meteo-vidrieux':'meteo-vidrieux/meteo-vidrieux.github.io'}/donnees/`,lire=(f,p=5)=>fetch(`${URL0}${f}?m=${Math.floor(Date.now()/(p*6e4))}`,{cache:'no-cache'}).then(r=>{if(!r.ok)throw f;return r.json()});
 const vus=new Set,mois=async([a,b])=>{for(const t of[a,b]){const d=new Date(t),f=`h-${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}.json`;if(vus.has(f))continue;vus.add(f);try{for(const[i,t,lo,hi,h,v,g,w,p,s,r]of(await lire(f,60)).h)M.h.set(i,{a:i*H,b:i*H+H,t,lo,hi,h,v,g,d:w,p,s,r})}catch{}}};
 const annees=async()=>{const y1=new Date().getFullYear();for(let y=2026;y<=y1;y++)try{for(const[j,lo,t,hi,h,v,g,p,s,r,w]of(await lire(`j-${y}.json`,60)).j){const a=+new Date(y,+j.slice(0,2)-1,+j.slice(3));M.j.set(a,{a,b:a+D,lo,t,hi,h,v,g,p,s:s==null?null:s/1e3,r,w})}}catch{}};
 // journée en cours, calculée depuis les relevés de 5 minutes
