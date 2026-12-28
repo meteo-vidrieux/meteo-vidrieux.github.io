@@ -1,0 +1,17 @@
+name: Étude baromètre (une seule fois)
+on:
+  push:
+    branches: [etude-barometre]
+    paths: ['recup.py']
+permissions:
+  contents: write
+jobs:
+  recup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 recup.py
+      - run: |
+          git config user.name "etude" && git config user.email "etude@users.noreply.github.com"
+          git add -A donnees && git commit -m "Archives pour l'étude" && git push
