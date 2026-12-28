@@ -171,7 +171,7 @@ const sect=(l,g)=>{const c=Array(8).fill(0);for(const o of l)if(o.v>.4&&o.d!=nul
 // (contrôle sur des années à part : 21 min d'écart par jour, 2 % par mois).
 const KS=[0,.3,.4,.5,.6,.7,.8,.9,1,1.15],TS=[[0,.02,.04,.14,.31,.52,.75,.88,.93,.93],[0,.01,.04,.13,.32,.59,.77,.96,.97,.99],[0,0,.04,.11,.26,.46,.66,.88,.99,.99]],
 cla=t=>{const s=Math.max(.0002,S(hSol(t)*Math.PI/180));return 1098*s*Math.exp(-.057/Math.max(.0105,s))},
-insH=(a,w,n=12)=>{let u=0,c=0,q=0;for(let m=5;m<60;m+=10){const t=a+m*6e4,h=hSol(t);u+=h>3?1/6:0;c+=cla(t)/6;q+=Math.max(0,S(h*Math.PI/180))/6}if(!u||w==null)return 0;const k=Math.min(1.15,w/Math.max(1,c)*(1-.07*sais(a))),T=TS[q<=.15?0:q<=.3?1:2],i=Math.max(1,KS.findIndex(v=>v>=k));return(T[i-1]+(T[i]-T[i-1])*(k-KS[i-1])/(KS[i]-KS[i-1]))*u*Math.min(1,n/12)},
+insH=(a,w,n=12)=>{let u=0,c=0,q=0;for(let m=5;m<60;m+=10){const t=a+m*6e4,h=hSol(t);u+=h>3?1/6:0;c+=cla(t)/6;q+=Math.max(0,S(h*Math.PI/180))/6}if(!u||w==null)return 0;const k=Math.min(1.15,w/Math.max(1,c)*(1-.07*sais(a))),T=TS[q<=.15?0:q<=.3?1:2],i=Math.max(1,KS.findIndex(v=>v>=k));const p=T[i-1]+(T[i]-T[i-1])*(k-KS[i-1])/(KS[i]-KS[i-1]);return p<.1?0:p*u*Math.min(1,n/12)},
 // soleil heure par heure d'après les relevés de 5 minutes
 insX=l=>{const m=new Map;for(const o of l)if(o.s!=null){const a=Math.floor(o.a/H)*H,q=m.get(a)||[0,0];q[0]+=o.s;q[1]++;m.set(a,q)}return[...m].map(([a,[s,n]])=>({a,b:a+H,v:insH(a,s/n,n)}))},
 // une journée entière : relevés du jour, sinon heures enregistrées, sinon énergie reçue dans la journée
