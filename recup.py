@@ -7,15 +7,18 @@ def get(url,n=4):
         except Exception as e:
             d=getattr(e,'read',lambda:b'')()[:300]; err=f'{e} {d}'; time.sleep(12)
     log.append(f'ECHEC {url[:260]} : {err}'); return None
-B='https://meteofrance.s3.sbg.io.cloud.ovh.net/data/synchro_ftp/BASE/HOR/H_42_'
-S={};O=[]
-for f in('previous-2020-2024','latest-2025-2026'):
-    d=get(B+f+'.csv.gz')
+S={};O=[];vu=set()
+L=[r['url'] for r in json.loads(get('https://www.data.gouv.fr/api/1/datasets/donnees-climatologiques-de-base-horaires/'))['resources'] if '_42_' in r['title'] or '_42_' in r['url']]
+L=[x for x in L if 'csv' in x and any(y in x for y in('202',))];log.append('fichiers '+str(L))
+for f in L:
+    d=get(f)
     if not d: continue
     for r in csv.DictReader(io.StringIO(gzip.decompress(d).decode('utf8','replace')),delimiter=';'):
         r={k.strip():(v or '').strip() for k,v in r.items() if k}
         if r['AAAAMMJJHH']>='20240201' and (r.get('FXI') or r.get('FXI3S')):
-            k=r['NUM_POSTE'];S.setdefault(k,[r['NOM_USUEL'],r['LAT'],r['LON'],r['ALTI'],0]);S[k][4]+=1
+            k=r['NUM_POSTE']
+            if (k,r['AAAAMMJJHH']) in vu: continue
+            vu.add((k,r['AAAAMMJJHH']));S.setdefault(k,[r['NOM_USUEL'],r['LAT'],r['LON'],r['ALTI'],0]);S[k][4]+=1
             O.append([k,r['AAAAMMJJHH'],r.get('FXI',''),r.get('FXI3S',''),r.get('FF',''),r.get('DD','')])
 with gzip.open('donnees/rafales.csv.gz','wt',newline='') as f:
     w=csv.writer(f);w.writerow('poste h fxi fxi3s ff dd'.split());w.writerows(O)
